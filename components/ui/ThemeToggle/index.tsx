@@ -94,14 +94,16 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={cycleTheme}
-      aria-label={getLabel()}
-      className="h-9 w-9 p-0 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-    >
-      {getIcon()}
-    </Button>
+    <div className="flex items-center justify-center">
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={cycleTheme}
+        aria-label={getLabel()}
+        className="h-9 w-9 p-0 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center"
+      >
+        {getIcon()}
+      </Button>
+    </div>
   );
 }

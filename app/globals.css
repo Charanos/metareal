@@ -70,6 +70,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-solid) transparent;
 }
 
 /* Performance Optimizations */
@@ -81,4 +84,40 @@ html {
 p,
 span {
   font-family: "Nunito", sans-serif;
+}
+
+/* Custom Scrollbar Theme Variables */
+:root {
+  /* Thumb uses gradient in WebKit; solid fallback for Firefox */
+  --scrollbar-thumb: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+  --scrollbar-thumb-solid: #7c3aed; /* purple-600 */
+  --scrollbar-track: rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --scrollbar-thumb: linear-gradient(180deg, #60a5fa 0%, #a78bfa 100%);
+  --scrollbar-thumb-solid: #a78bfa; /* purple-300 */
+  --scrollbar-track: rgba(255, 255, 255, 0.08);
+}
+
+/* WebKit-based browsers */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.05);
 }

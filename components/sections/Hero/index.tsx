@@ -4,43 +4,13 @@ import { useState, useEffect } from "react";
 import { useTheme } from "@/components/ui/ThemeProvider";
 import { MagneticButton } from "@/components/ui/Button/MagneticButton";
 import ParticleSystem from "@/components/animations/ParticleSystem";
-
-// Theme Toggle Component
-function ThemeToggle() {
-  const { theme, setTheme, actualTheme } = useTheme();
-
-  const toggleTheme = () => {
-    if (theme === "system") {
-      // If currently system, toggle to the opposite of the system preference
-      setTheme(
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "light"
-          : "dark"
-      );
-    } else {
-      // If currently dark or light, toggle between them
-      setTheme(theme === "dark" ? "light" : "dark");
-    }
-  };
-
-  return (
-    <button
-      onClick={toggleTheme}
-      className={`p-3 rounded-full backdrop-blur-sm transition-all duration-300 ${
-        actualTheme === "dark"
-          ? "bg-white/10 border border-white/20 hover:bg-white/20"
-          : "bg-black/10 border border-black/20 hover:bg-black/20"
-      }`}
-    >
-      {actualTheme === "dark" ? "🌞" : "🌙"}
-    </button>
-  );
-}
+import { useLanguage } from "@/components/ui";
 
 // Main Hero Component
 export default function Hero() {
   const { actualTheme } = useTheme();
   const [isLoaded, setIsLoaded] = useState(false);
+  const { dict, lang } = useLanguage();
 
   useEffect(() => {
     setIsLoaded(true);
@@ -54,11 +24,6 @@ export default function Hero() {
           : "bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"
       }`}
     >
-      {/* Theme Toggle */}
-      <div className="absolute top-6 right-6 z-20">
-        <ThemeToggle />
-      </div>
-
       {/* Particle Background */}
       <ParticleSystem />
 
@@ -87,7 +52,7 @@ export default function Hero() {
                   actualTheme === "dark" ? "text-gray-200" : "text-gray-700"
                 } drop-shadow-sm`}
               >
-                Free AI Consultation - No commitment required
+                {dict.hero.badge}
               </h3>
             </div>
             <h1
@@ -104,7 +69,7 @@ export default function Hero() {
                 } drop-shadow-md`}
               >
                 {" "}
-                AI Experience
+                {dict.hero.titleSuffix}
               </span>
             </h1>
 
@@ -113,8 +78,7 @@ export default function Hero() {
                 actualTheme === "dark" ? "text-gray-200" : "text-gray-700"
               } drop-shadow-sm`}
             >
-              Consulting and custom development services for industry-specific
-              generative AI.
+              {dict.hero.subtitle}
             </p>
           </div>
 
@@ -125,23 +89,27 @@ export default function Hero() {
                 actualTheme === "dark" ? "text-gray-200" : "text-gray-700"
               } drop-shadow-sm`}
             >
-              Introducing specialized document AI to over{" "}
+              {dict.hero.introPrefix}
               <span
                 className={`font-semibold ${
                   actualTheme === "dark" ? "text-blue-400" : "text-blue-600"
                 }`}
               >
-                2,000 industries
-              </span>{" "}
-              and{" "}
+                2,000
+              </span>
+              {lang === "ja" ? "" : " "}
+              {dict.hero.labelIndustries}
+              {dict.hero.connectorAnd}
               <span
                 className={`font-semibold ${
                   actualTheme === "dark" ? "text-purple-400" : "text-purple-600"
                 }`}
               >
-                6,000 companies
+                6,000
               </span>
-              , with super-fast prototyping.
+              {lang === "ja" ? "" : " "}
+              {dict.hero.labelCompanies}
+              {dict.hero.introSuffix}
             </p>
           </div>
 
@@ -153,14 +121,14 @@ export default function Hero() {
                 onClick={() => console.log("Request for Materials clicked")}
                 className="text-base px-8 py-2 font-medium"
               >
-                Request for Materials →
+                {dict.hero.ctaPrimary}
               </MagneticButton>
               <MagneticButton
                 variant="outline"
                 onClick={() => console.log("Inquiries clicked")}
                 className="text-base px-8 py-2 font-medium border-2"
               >
-                Contact Sales
+                {dict.hero.ctaSecondary}
               </MagneticButton>
             </div>
           </div>
