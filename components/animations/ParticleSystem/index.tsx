@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, type CSSProperties } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Points, PointMaterial, Line } from "@react-three/drei";
 import * as THREE from "three";
 import { useTheme } from "@/components/ui/ThemeProvider";
 
@@ -24,7 +23,6 @@ interface NetworkConnection {
 // AI Neural Network with Synaptic Connections
 function AIBrainNetwork() {
   const networkRef = useRef<THREE.Group>(null);
-  const { viewport } = useThree();
   const { actualTheme } = useTheme();
 
   const brainData = useMemo(() => {
@@ -432,11 +430,14 @@ function BinaryRain() {
         />
       </bufferGeometry>
       <pointsMaterial
-        color={actualTheme === "dark" ? "#a78bfa" : "#5b21b6"} // Darker purple for better contrast in light mode
-        size={2}
+        color={actualTheme === "dark" ? "#a78bfa" : "#5b21b6"}
+        size={actualTheme === "dark" ? 2 : 2.4}
         depthWrite={false}
         transparent={true}
-        opacity={actualTheme === "dark" ? 0.6 : 0.8}
+        opacity={actualTheme === "dark" ? 0.6 : 0.95}
+        blending={
+          actualTheme === "dark" ? THREE.AdditiveBlending : THREE.NormalBlending
+        }
       />
     </points>
   );
@@ -525,11 +526,33 @@ function CircuitTraces() {
 }
 
 // Main AI Particle System
-export default function AIParticleSystem() {
+type ParticleSystemProps = {
+  className?: string;
+  extendBelow?: number; // pixels to extend below the Hero section
+  masked?: boolean; // apply a bottom fade mask
+};
+
+export default function AIParticleSystem({
+  className = "",
+  extendBelow = 0,
+  masked = true,
+}: ParticleSystemProps) {
   const { actualTheme } = useTheme();
 
+  const maskStyle: CSSProperties | undefined = masked
+    ? {
+        WebkitMaskImage:
+          "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 70%, rgba(0,0,0,0.0) 100%)",
+        maskImage:
+          "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 70%, rgba(0,0,0,0.0) 100%)",
+      }
+    : undefined;
+
   return (
-    <div className="absolute inset-0 -z-10 overflow-hidden">
+    <div
+      className={`absolute left-0 right-0 top-0 z-0 overflow-visible ${className}`}
+      style={{ bottom: extendBelow ? -extendBelow : 0, ...maskStyle }}
+    >
       <Canvas
         camera={{ position: [0, 0, 12], fov: 60 }}
         style={{ background: "transparent" }}

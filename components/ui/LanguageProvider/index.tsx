@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { dictionaries, type Dictionary, type Lang } from "@/lib/i18n";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 type LanguageContextType = {
   lang: Lang;
@@ -10,7 +10,9 @@ type LanguageContextType = {
   dict: Dictionary;
 };
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const LanguageContext = createContext<LanguageContextType | undefined>(
+  undefined
+);
 
 export function LanguageProvider({
   children,
@@ -45,11 +47,16 @@ export function LanguageProvider({
     dict,
   };
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 export const useLanguage = () => {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage must be used within a LanguageProvider");
+  if (!ctx)
+    throw new Error("useLanguage must be used within a LanguageProvider");
   return ctx;
 };

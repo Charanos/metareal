@@ -34,8 +34,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-neutral-200/60 dark:border-neutral-800/60">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+    <footer className="relative mt-24 overflow-hidden border-t border-neutral-200/60 dark:border-neutral-800/60 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:bg-gradient-to-br dark:from-gray-900 dark:via-blue-900/20 dark:to-purple-900/30 transition-colors duration-700">
+      {/* Radial overlay for subtle vignette that matches Hero */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.6)_0%,rgba(255,255,255,0.35)_40%,transparent_90%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.4)_30%,rgba(0,0,0,0.2)_60%,transparent_100%)]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2">

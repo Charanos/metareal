@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTheme } from "@/components/ui/ThemeProvider";
-import { MagneticButton } from "@/components/ui/Button/MagneticButton";
-import ParticleSystem from "@/components/animations/ParticleSystem";
 import { useLanguage } from "@/components/ui";
+import { useTheme } from "@/components/ui/ThemeProvider";
+import ParticleSystem from "@/components/animations/ParticleSystem";
+import { MagneticButton } from "@/components/ui/Button/MagneticButton";
 
 // Main Hero Component
 export default function Hero() {
@@ -24,15 +24,24 @@ export default function Hero() {
           : "bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50"
       }`}
     >
-      {/* Particle Background */}
-      <ParticleSystem />
+      {/* Particle Background extended below for seamless transition */}
+      <ParticleSystem extendBelow={280} masked={true} />
 
-      {/* Maximum darkness radial gradient */}
+      {/* Enhanced gradient overlay with stronger light mode */}
       <div
         className={`absolute inset-0 ${
           actualTheme === "dark"
-            ? "bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,1)_0%,rgba(0,0,0,0.98)_20%,rgba(0,0,0,0.95)_40%,rgba(0,0,0,0.88)_60%,rgba(0,0,0,0.75)_80%,rgba(0,0,0,0.5)_95%,rgba(0,0,0,0.1)_100%)]"
-            : "bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.6)_0%,rgba(255,255,255,0.4)_25%,rgba(255,255,255,0.2)_50%,rgba(255,255,255,0.1)_75%,transparent_95%)]"
+            ? "bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,1)_0%,rgba(0,0,0,1)_25%,rgba(0,0,0,0.98)_45%,rgba(0,0,0,0.9)_65%,rgba(0,0,0,0.8)_85%,rgba(0,0,0,0.6)_95%,rgba(0,0,0,0.2)_100%)]"
+            : "bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,1)_0%,rgba(255,255,255,1)_25%,rgba(255,255,255,0.98)_45%,rgba(255,255,255,0.9)_65%,rgba(255,255,255,0.8)_85%,rgba(255,255,255,0.6)_95%,transparent_100%)]"
+        }`}
+      />
+
+      {/* Subtle bottom fade */}
+      <div
+        className={`pointer-events-none absolute bottom-0 left-0 right-0 h-32 ${
+          actualTheme === "dark"
+            ? "bg-gradient-to-t from-black/70 to-transparent"
+            : "bg-gradient-to-t from-white/70 to-transparent"
         }`}
       />
 

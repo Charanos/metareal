@@ -76,6 +76,22 @@ npm install prisma @prisma/client mongodb
 npm install apollo-server-express graphql
 ```
 
+#### Currently installed versions (snapshot)
+- next: 15.5.2
+- react: 19.1.0
+- react-dom: 19.1.0
+- tailwindcss: 3.4.17, postcss: 8.5.6, autoprefixer: 10.4.21
+- gsap: 3.13.0, @gsap/react: 2.1.2
+- three: 0.179.1, @react-three/fiber: 9.3.0, @react-three/drei: 10.7.4
+- framer-motion: 12.23.12
+- lenis: 1.3.9
+- zustand: 5.0.8, immer: 10.1.1
+- @tanstack/react-query: 5.85.5, axios: 1.11.0, graphql-request: 7.2.0
+- graphql: 16.11.0
+- prisma: 6.15.0, @prisma/client: 6.15.0, mongodb: 6.19.0
+- react-hook-form: 7.62.0, @hookform/resolvers: 5.2.1, zod: 4.1.4
+- class-variance-authority: 0.7.1, clsx: 2.1.1, tailwind-merge: 3.3.1
+
 ---
 
 ## 🏗️ Project Architecture
@@ -83,34 +99,50 @@ npm install apollo-server-express graphql
 ```
 metareal/
 ├── app/
-│   ├── (main)/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   ├── services/
-│   │   ├── team/
-│   │   ├── webinars/
-│   │   └── contact/
-│   ├── api/
-│   │   ├── contact/
-│   │   └── graphql/
+│   ├── layout.tsx
+│   ├── page.tsx
 │   └── globals.css
 ├── components/
-│   ├── ui/
-│   ├── sections/
-│   ├── layout/
-│   └── animations/
-├── lib/
 │   ├── animations/
-│   ├── api/
-│   ├── hooks/
+│   │   └── ParticleSystem/
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   └── Footer.tsx
+│   ├── sections/
+│   │   └── Hero/
+│   └── ui/
+│       ├── Button/
+│       ├── LanguageProvider/
+│       ├── LanguageToggle/
+│       └── ThemeToggle/
+├── lib/
+│   ├── design/
+│   │   └── tokens.ts
+│   ├── i18n/
+│   │   └── index.ts
+│   ├── prisma/
+│   │   └── index.ts
 │   └── utils/
+│       └── index.ts
 ├── prisma/
 │   └── schema.prisma
-└── public/
-    └── fonts/
+├── public/
+│   └── assets...
+├── tailwind.config.ts
+├── tsconfig.json
+├── package.json
+└── README.md
 ```
 
 ---
+
+## ✅ Current Progress (as of 2025-08-28 19:07 +03:00)
+
+- Localization: `LanguageProvider` with persistence; `LanguageToggle`; Navbar, Footer, and Hero localized (EN/JA); i18n dictionary expanded in `lib/i18n/index.ts`.
+- Theming & UI: Transparent `Navbar` with scroll-based styles; `Footer` themed to match `Hero` (gradient + radial vignette); custom themed scrollbar in `app/globals.css`.
+- Components: `Navbar`, `Footer`, `Hero` built and polished; ThemeToggle relocated to Navbar; mobile menu alignment fixed.
+- Animations/Graphics: `ParticleSystem` integrated in Hero; entrance transitions in place.
+- Pending for Phase 1: Run Prisma client generation and push schema to DB (`npx prisma generate` and `npx prisma db push`).
 
 ## 🎨 Design System
 
@@ -545,10 +577,26 @@ export default nextConfig
 ## 📊 Implementation Timeline
 
 ### Phase 1: Foundation (Week 1-2)
-- Setup project structure
-- Configure design system
-- Implement basic components
-- Setup database schema
+- [x] Setup project structure (app/, components/, lib/, public/ in place)
+- [x] Configure design system (Tailwind, tokens, gradients, typography)
+- [x] Implement basic components (Navbar, Hero, Footer; Theme/Language toggles)
+- [x] Setup database schema (Prisma schema and MongoDB connection)
+
+#### MetaReal-specific Phase 1 completion checklist
+- [x] Transparent Navbar with scroll-based style changes
+- [x] Relocated ThemeToggle to Navbar (desktop and mobile)
+- [x] LanguageProvider with persistence; LanguageToggle in Navbar and mobile
+- [x] Localized Navbar, Footer, and Hero texts (EN/JA)
+- [x] Footer themed to match Hero (gradient and radial overlay)
+- [x] Custom themed scrollbar
+- [x] Mobile menu alignment fix
+- [x] Prisma schema and `.env.local` DATABASE_URL
+- [ ] Run Prisma client generation and DB push
+
+#### Actions to complete Phase 1 precisely
+1. Run `npx prisma generate` to build the Prisma client.
+2. Run `npx prisma db push` to provision collections in MongoDB.
+3. Smoke-test dev build and ensure components load without regressions.
 
 ### Phase 2: Core Features (Week 3-4)
 - Build all sections

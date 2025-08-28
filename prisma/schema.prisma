@@ -1,0 +1,52 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model ContactSubmission {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  firstName    String
+  lastName     String
+  companyName  String
+  companyEmail String   @unique
+  phoneNumber  String
+  department   String?
+  message      String?
+  status       Status   @default(PENDING)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Webinar {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  slug          String         @unique
+  description   String
+  scheduledDate DateTime
+  duration      Int
+  thumbnailUrl  String
+  registrations Registration[]
+  createdAt     DateTime       @default(now())
+}
+
+model Registration {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  webinarId String  @db.ObjectId
+  email     String
+  name      String
+  webinar   Webinar @relation(fields: [webinarId], references: [id])
+
+  @@unique([webinarId, email])
+}
+
+enum Status {
+  PENDING
+  CONTACTED
+  CONVERTED
+}

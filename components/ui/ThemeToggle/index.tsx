@@ -36,61 +36,20 @@ const MoonIcon = () => (
   </svg>
 );
 
-const SystemIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-    <line x1="8" y1="21" x2="16" y2="21" />
-    <line x1="12" y1="17" x2="12" y2="21" />
-  </svg>
-);
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, actualTheme } = useTheme();
 
   const cycleTheme = () => {
-    if (theme === "light") {
-      setTheme("dark");
-    } else if (theme === "dark") {
-      setTheme("system");
-    } else {
-      setTheme("light");
-    }
+    setTheme(theme === 'light' ? 'dark' : 'light');
   };
 
   const getIcon = () => {
-    switch (theme) {
-      case "light":
-        return <SunIcon />;
-      case "dark":
-        return <MoonIcon />;
-      case "system":
-        return <SystemIcon />;
-      default:
-        return <SystemIcon />;
-    }
+    return actualTheme === 'light' ? <SunIcon /> : <MoonIcon />;
   };
 
   const getLabel = () => {
-    switch (theme) {
-      case "light":
-        return "Light mode";
-      case "dark":
-        return "Dark mode";
-      case "system":
-        return "System mode";
-      default:
-        return "Toggle theme";
-    }
+    return actualTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
   };
 
   return (

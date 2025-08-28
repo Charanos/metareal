@@ -34,6 +34,16 @@ export type Dictionary = {
     ctaPrimary: string;
     ctaSecondary: string;
   };
+  home: {
+    problems: {
+      title: string;
+      items: string[];
+    };
+    solution: {
+      title: string;
+      benefits: string[];
+    };
+  };
 };
 
 export const dictionaries: Record<Lang, Dictionary> = {
@@ -65,13 +75,33 @@ export const dictionaries: Record<Lang, Dictionary> = {
       titleSuffix: 'AI Experience',
       subtitle:
         'Consulting and custom development services for industry-specific generative AI.',
-      introPrefix: 'Introducing specialized document AI to over ',
+      introPrefix: 'Introduced specialized documented AI solutions to over ',
       labelIndustries: 'industries',
       connectorAnd: ' and ',
       labelCompanies: 'companies',
       introSuffix: ', with super-fast prototyping.',
       ctaPrimary: 'Request for Materials →',
       ctaSecondary: 'Contact Sales',
+    },
+    home: {
+      problems: {
+        title: 'Problems & Needs',
+        items: [
+          'AI initiatives stall due to unclear problem framing and data readiness.',
+          'PoCs never reach production because ROI and KPI definitions are vague.',
+          'Vendor lock-in and security concerns slow down decision-making.',
+          'Teams lack guidance on practical, domain-specific generative AI use cases.',
+        ],
+      },
+      solution: {
+        title: 'MetaReal Solution & Benefits',
+        benefits: [
+          'Rapid prototyping with measurable KPIs within weeks.',
+          'Secure, flexible deployment: cloud or on-prem with privacy by design.',
+          'Domain-tailored LLM patterns, prompt flows, and evaluation loops.',
+          'From discovery to production: hands-on guidance end-to-end.',
+        ],
+      },
     },
   },
   ja: {
@@ -109,9 +139,45 @@ export const dictionaries: Record<Lang, Dictionary> = {
       ctaPrimary: '資料請求 →',
       ctaSecondary: '営業に問い合わせ',
     },
+    home: {
+      problems: {
+        title: '課題とニーズ',
+        items: [
+          '問題設定やデータ整備が曖昧で、AI施策が停滞する。',
+          'ROI・KPIの定義が不明確で、PoCが本番化に至らない。',
+          'ベンダーロックインやセキュリティ懸念で意思決定が遅れる。',
+          '業界特化の実践的な生成AIユースケースの指針が不足。',
+        ],
+      },
+      solution: {
+        title: 'MetaRealの解決策とベネフィット',
+        benefits: [
+          '数週間で計測可能なKPIを伴う迅速なプロトタイピング。',
+          'クラウド/オンプレに対応したセキュアで柔軟な導入。',
+          'ドメイン特化のLLMパターン、プロンプトフロー、評価ループ。',
+          'ディスカバリーから本番運用までハンズオンで伴走。',
+        ],
+      },
+    },
   },
 };
 
-export function getFromPath(obj: any, path: string): string | undefined {
-  return path.split('.').reduce((acc: any, key: string) => (acc ? acc[key] : undefined), obj);
+type DictionaryValue = string | { [key: string]: DictionaryValue };
+
+export function getFromPath(
+  obj: DictionaryValue,
+  path: string
+): string | undefined {
+  const result = path
+    .split('.')
+    .reduce(
+      (acc: DictionaryValue | undefined, key: string) =>
+        acc && typeof acc === 'object' ? acc[key] : undefined,
+      obj
+    );
+
+  if (typeof result === 'string') {
+    return result;
+  }
+  return undefined;
 }
